@@ -56,9 +56,16 @@ function mailer_send(string $to, string $subject, string $html, array $extraHead
     $headers = array_merge($headers, $extraHeaders);
 
     $via = $s['host'] !== '' ? 'smtp:' . $s['host'] : 'mail()';
-    $ok = $s['host'] !== ''
-        ? smtp_send($s, $from, $to, $subject, $html, $headers)
-        : @mail($to, mailer_encode_header($subject), $html, implode("\r\n", $headers));
+    if ($s['host'] !== '') {
+        $ok = smtp_send($s, $from, $to, $subject, $html, $headers);
+    } else {
+        // hoster.by требует явного envelope sender (-f), иначе письмо
+        // принимается сервером, но не доставляется.
+        $ok = @mail($to, mailer_encode_header($subject), $html, implode("\r\n", $headers), '-f' . $from);
+        if (!$ok) {
+            $ok = @mail($to, mailer_encode_header($subject), $html, implode("\r\n", $headers));
+        }
+    }
 
     error_log('mail: to=' . $to . ' via=' . $via . ' result=' . ($ok ? 'sent' : 'failed'));
     // Пишем в data/mail.log каждую попытку — так видно, что отправка вообще была.
