@@ -29,7 +29,7 @@ function mailer_from_address(array $s): string
 {
     return $s['from'] !== '' && filter_var($s['from'], FILTER_VALIDATE_EMAIL)
         ? $s['from']
-        : 'no-reply@store.of.by';
+        : 'info@store.of.by';
 }
 
 function mailer_encode_header(string $text): string
@@ -55,14 +55,14 @@ function mailer_send(string $to, string $subject, string $html, array $extraHead
     ];
     $headers = array_merge($headers, $extraHeaders);
 
+    $via = $s['host'] !== '' ? 'smtp:' . $s['host'] : 'mail()';
     $ok = $s['host'] !== ''
         ? smtp_send($s, $from, $to, $subject, $html, $headers)
         : @mail($to, mailer_encode_header($subject), $html, implode("\r\n", $headers));
 
-    error_log('mail: to=' . $to . ' via=' . ($s['host'] !== '' ? 'smtp:' . $s['host'] : 'mail()') . ' result=' . ($ok ? 'sent' : 'failed'));
-    if (!$ok) {
-        create_log_entry('mail_failed to=' . $to . ' via=' . ($s['host'] !== '' ? 'smtp' : 'mail()'));
-    }
+    error_log('mail: to=' . $to . ' via=' . $via . ' result=' . ($ok ? 'sent' : 'failed'));
+    // Пишем в data/mail.log каждую попытку — так видно, что отправка вообще была.
+    create_log_entry('mail ' . ($ok ? 'sent' : 'failed') . ' to=' . $to . ' via=' . $via . ' subject=' . $subject);
     return $ok;
 }
 

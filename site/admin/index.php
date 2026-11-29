@@ -311,6 +311,13 @@ $leadRows = array_slice($leads, 0, 100);
                         </div>
                     </div>
 
+                    <?php if ($smtpHost === ''): ?>
+                        <div class="alert alert--error">
+                            SMTP не настроен: почта уходит через mail(), и на hoster.by такие письма
+                            часто не доставляются. Заполните SMTP ниже и нажмите «Проверить почту».
+                        </div>
+                    <?php endif; ?>
+
                     <form class="settings-form" data-settings-form>
                         <label class="field">
                             <span class="field__label">Куда приходят заявки</span>
@@ -328,11 +335,11 @@ $leadRows = array_slice($leads, 0, 100);
                                 Ящик должен существовать на хостинге. Если сомневаетесь — оставьте как есть.
                             </span>
                         </label>
-                        <div class="settings-subhead">Отправка через SMTP (необязательно)</div>
+                        <div class="settings-subhead">Отправка через SMTP</div>
                         <p class="settings-help">
-                            Без SMTP письма отправляются штатной функцией хостинга — это подходит для hoster.by.
-                            Если сайт на Render или другом контейнере, заполните данные SMTP: так письма
-                            будут уходить гарантированно.
+                            На hoster.by без SMTP письма часто принимаются сервером, но не доходят до адресата.
+                            Заполните SMTP: сервер <b>smtp.hoster.by</b>, порт <b>465</b>, шифрование <b>SSL</b>,
+                            логин — <b>info</b> (без @store.of.by), пароль — пароль ящика.
                         </p>
                         <div class="settings-grid">
                             <label class="field">
@@ -436,11 +443,11 @@ $leadRows = array_slice($leads, 0, 100);
 
                         <h3>5. Заявки и почта</h3>
                         <p>Получатель задаётся в «Настройки → Куда приходят заявки». Заявки всегда дублируются в разделе «Заявки» — даже если письмо не ушло.</p>
-                        <p>На hoster.by достаточно указать ящик отправителя на домене (<code>no-reply@store.of.by</code>) и настроить SPF/DKIM. На Render и других контейнерах заполните блок SMTP: сервер, порт, шифрование, логин и пароль приложения. Кнопка «Проверить почту» отправит тестовое письмо — проверьте папку «Входящие» и «Спам».</p>
+                        <p>На hoster.by обязательно заполните SMTP: сервер <code>smtp.hoster.by</code>, порт 465, SSL, логин <code>info</code> (без домена) и пароль ящика. Без SMTP письма уходят через mail() и часто не доходят. Кнопка «Проверить почту» отправит тестовое письмо — проверьте папку «Входящие» и «Спам», а также файл <code>data/mail.log</code>.</p>
 
                         <h3>6. Пароль и адрес входа</h3>
                         <p>Панель открывается по адресу <code>/login</code> (он же <code>/admin/</code>). Сохраните страницу входа в закладки браузера, чтобы не набирать адрес вручную.</p>
-                        <p>Пароль хранится в файле <code>data/config.php</code> только в виде необратимого хеша. Если вы его забыли: через FTP переименуйте <code>config.php</code> в <code>config-old.php</code>, удалите файл <code>data/setup.lock</code>, откройте <code>/admin/setup.php</code>, задайте новый пароль и удалите старый файл.</p>
+                        <p>Пароль хранится в файле <code>data/config.php</code> только в виде необратимого хеша. Если вы его забыли: через FTP переименуйте <code>config.php</code> в <code>config-old.php</code>, удалите файлы <code>data/settings.php</code> и <code>data/setup.lock</code>, откройте <code>/admin/setup.php</code>, задайте новый пароль и удалите старый файл. После этого заново заполните настройки почты.</p>
 
                         <h3>7. Что нельзя удалять</h3>
                         <p>Папки <code>data</code>, <code>uploads</code>, <code>lib</code>, <code>templates</code> и файл <code>index.html</code> в корне. Это контент, фотографии и сам сайт.</p>

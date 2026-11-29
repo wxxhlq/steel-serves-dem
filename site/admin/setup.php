@@ -44,7 +44,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $cfg = [
             'password_hash' => password_hash($password, PASSWORD_DEFAULT),
             'secret' => bin2hex(random_bytes(32)),
-            'mail_from' => 'no-reply@' . $host,
+            'mail_from' => 'info@' . $host,
             'created' => time(),
             'password_version' => time(),
         ];

@@ -112,6 +112,16 @@ function config_path(): string
     return ROOT . '/data/config.php';
 }
 
+/**
+ * Копия настроек, которая не входит в поставку и переживает обновление сайта.
+ * Если при обновлении перезаписать config.php, рабочие настройки (почта,
+ * пароль) останутся здесь.
+ */
+function settings_path(): string
+{
+    return ROOT . '/data/settings.php';
+}
+
 function config_load(bool $fresh = false): array
 {
     static $cache = null;
@@ -121,17 +131,28 @@ function config_load(bool $fresh = false): array
     if ($cache !== null) {
         return $cache;
     }
-    if (!is_file(config_path())) {
-        return $cache = [];
+    $cfg = [];
+    if (is_file(config_path())) {
+        $loaded = include config_path();
+        if (is_array($loaded)) {
+            $cfg = $loaded;
+        }
     }
-    $cfg = include config_path();
-    return $cache = is_array($cfg) ? $cfg : [];
+    if (is_file(settings_path())) {
+        $saved = include settings_path();
+        if (is_array($saved)) {
+            $cfg = array_replace($cfg, $saved);
+        }
+    }
+    return $cache = $cfg;
 }
 
 function config_save(array $cfg): bool
 {
     $cfg['updated'] = time();
     $ok = store_write(config_path(), $cfg);
+    // Дублируем настройки в settings.php — он не входит в поставку.
+    store_write(settings_path(), $cfg);
     if ($ok) {
         config_load(true);
     }
@@ -158,6 +179,9 @@ function password_version(): int
 
 function is_installed(): bool
 {
+    if (!is_file(config_path())) {
+        return false;
+    }
     $cfg = config_load();
     return !empty($cfg['password_hash']);
 }
