@@ -330,7 +330,7 @@ $leadRows = array_slice($leads, 0, 100);
                         <label class="field">
                             <span class="field__label">E-mail отправителя</span>
                             <input class="input" type="email" name="mail_from" data-mail-from
-                                   value="<?= e($mailFrom) ?>" placeholder="no-reply@store.of.by">
+                                   value="<?= e($mailFrom) ?>" placeholder="info@store.of.by">
                             <span class="field__hint">
                                 Ящик должен существовать на хостинге. Если сомневаетесь — оставьте как есть.
                             </span>
@@ -368,7 +368,7 @@ $leadRows = array_slice($leads, 0, 100);
                             <label class="field">
                                 <span class="field__label">Пароль SMTP</span>
                                 <input class="input" type="password" name="smtp_pass" data-smtp-pass
-                                       placeholder="<?= $smtpHasPassword ? 'Сохранён — оставьте пустым' : 'Пароль приложения' ?>"
+                                       placeholder="<?= $smtpHasPassword ? 'Сохранён — оставьте пустым' : 'Пароль ящика' ?>"
                                        autocomplete="new-password">
                                 <span class="field__hint">Пустое поле — оставить сохранённый пароль.</span>
                             </label>
