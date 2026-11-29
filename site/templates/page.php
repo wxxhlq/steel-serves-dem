@@ -89,7 +89,11 @@ $bizLd = [
         'name' => 'Изделия из нержавеющей стали',
         'itemListElement' => array_map(fn($s) => [
             '@type' => 'Offer',
-            'itemOffered' => ['@type' => 'Service', 'name' => $s['name'] ?? ''],
+            'itemOffered' => [
+                '@type' => 'Service',
+                'name' => $s['name'] ?? '',
+                'description' => $s['desc'] ?? '',
+            ],
         ], $services['items'] ?? []),
     ],
 ];
@@ -101,6 +105,7 @@ $bizLd = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($site['title'] ?? $company) ?></title>
     <meta name="description" content="<?= e($site['description'] ?? '') ?>">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="<?= e($domain) ?>/">
     <meta name="theme-color" content="#0a0c0d">
     <meta name="format-detection" content="telephone=no">
