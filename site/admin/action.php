@@ -427,7 +427,12 @@ if ($do === 'testmail') {
     if (!empty($cfg['smtp_host'])) {
         [$connected, $message] = mailer_test_connection();
         if (!$connected) {
-            json_out(['ok' => false, 'message' => 'SMTP: ' . $message], 502);
+            $hint = '';
+            if (strpos($message, '535') !== false) {
+                $hint = ' Проверьте: логин SMTP — info (без @store.of.by), пароль — пароль ящика info@store.of.by. '
+                    . 'Если пароль не помните, смените его в панели hoster.by.';
+            }
+            json_out(['ok' => false, 'message' => 'SMTP: ' . $message . $hint], 502);
         }
     }
 

@@ -1232,39 +1232,35 @@
 
     var settingsForm = $('[data-settings-form]');
     if (settingsForm) {
-        settingsForm.addEventListener('submit', function (event) {
-            event.preventDefault();
-            var status = $('[data-settings-status]');
-            var val = function (name) {
-                var el = settingsForm.querySelector('[name="' + name + '"]');
-                return el ? el.value.trim() : '';
-            };
-            var mailFrom = val('mail_from');
-            var leadEmail = val('lead_email');
+        var settingsStatus = function () {
+            return $('[data-settings-status]');
+        };
+        var settingsVal = function (name) {
+            var field = settingsForm.querySelector('[name="' + name + '"]');
+            return field ? field.value.trim() : '';
+        };
+        var saveSettings = function () {
+            var mailFrom = settingsVal('mail_from');
+            var leadEmail = settingsVal('lead_email');
             var payload = {
                 mail_from: mailFrom,
                 lead_email: leadEmail,
-                smtp_host: val('smtp_host'),
-                smtp_port: val('smtp_port'),
-                smtp_secure: val('smtp_secure'),
-                smtp_user: val('smtp_user'),
-                smtp_pass: val('smtp_pass')
+                smtp_host: settingsVal('smtp_host'),
+                smtp_port: settingsVal('smtp_port'),
+                smtp_secure: settingsVal('smtp_secure'),
+                smtp_user: settingsVal('smtp_user'),
+                smtp_pass: settingsVal('smtp_pass')
             };
-            if (status) {
-                status.className = 'form-note';
-                status.textContent = 'Сохраняем…';
-            }
-
-            api('action.php?do=settings', {
+            return api('action.php?do=settings', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             }).then(function (response) {
-                if (!status) {
-                    return;
+                var status = settingsStatus();
+                if (status) {
+                    status.textContent = response.message || '';
+                    status.className = 'form-note ' + (response.ok ? 'is-success' : 'is-error');
                 }
-                status.textContent = response.message || '';
-                status.className = 'form-note ' + (response.ok ? 'is-success' : 'is-error');
                 if (response.ok) {
                     var meta = document.querySelector('meta[name="mail-from"]');
                     if (meta) {
@@ -1279,40 +1275,63 @@
                         passField.value = '';
                     }
                 }
-            }).catch(function () {
-                if (status) {
-                    status.textContent = 'Нет связи с сервером.';
-                    status.className = 'form-note is-error';
-                }
+                return response;
             });
-        });
-    }
+        };
 
-    var testMailBtn = $('[data-test-mail]');
-    if (testMailBtn) {
-        testMailBtn.addEventListener('click', function () {
-            var status = $('[data-settings-status]');
+        settingsForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var status = settingsStatus();
             if (status) {
                 status.className = 'form-note';
-                status.textContent = 'Проверяем почту…';
+                status.textContent = 'Сохраняем…';
             }
-            api('action.php?do=testmail', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: '{}'
-            }).then(function (response) {
-                if (!status) {
-                    return;
-                }
-                status.textContent = response.message || '';
-                status.className = 'form-note ' + (response.ok ? 'is-success' : 'is-error');
-            }).catch(function () {
-                if (status) {
-                    status.textContent = 'Нет связи с сервером.';
-                    status.className = 'form-note is-error';
+            saveSettings().catch(function () {
+                var note = settingsStatus();
+                if (note) {
+                    note.textContent = 'Нет связи с сервером.';
+                    note.className = 'form-note is-error';
                 }
             });
         });
+
+        var testMailBtn = $('[data-test-mail]');
+        if (testMailBtn) {
+            testMailBtn.addEventListener('click', function () {
+                var status = settingsStatus();
+                if (status) {
+                    status.className = 'form-note';
+                    status.textContent = 'Сохраняем настройки…';
+                }
+                // Сначала сохраняем форму: иначе введённый пароль SMTP не попадёт
+                // в проверку и сервер ответит «535 Authentication failed».
+                saveSettings().then(function (saved) {
+                    if (!saved || !saved.ok) {
+                        return null;
+                    }
+                    if (status) {
+                        status.textContent = 'Проверяем почту…';
+                        status.className = 'form-note';
+                    }
+                    return api('action.php?do=testmail', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: '{}'
+                    }).then(function (response) {
+                        if (!status) {
+                            return;
+                        }
+                        status.textContent = response.message || '';
+                        status.className = 'form-note ' + (response.ok ? 'is-success' : 'is-error');
+                    });
+                }).catch(function () {
+                    if (status) {
+                        status.textContent = 'Нет связи с сервером.';
+                        status.className = 'form-note is-error';
+                    }
+                });
+            });
+        }
     }
 
     var passwordForm = $('[data-password-form]');
