@@ -97,6 +97,21 @@ $bizLd = [
         ], $services['items'] ?? []),
     ],
 ];
+
+$siteLd = [
+    '@context' => 'https://schema.org',
+    '@type' => 'WebSite',
+    'name' => $company,
+    'alternateName' => ['РостНержСталь', 'Перила и ограждения из нержавеющей стали'],
+    'url' => $domain . '/',
+    'inLanguage' => 'ru',
+    'publisher' => [
+        '@type' => 'Organization',
+        'name' => $company,
+        'url' => $domain . '/',
+        'logo' => $domain . '/favicon-512.png',
+    ],
+];
 ?>
 <!DOCTYPE html>
 <html lang="ru">
@@ -136,6 +151,7 @@ $bizLd = [
     <link rel="stylesheet" href="assets/css/fonts.css">
     <link rel="stylesheet" href="assets/css/site.css?v=<?= $cssVer ?>">
 
+    <script type="application/ld+json"><?= json_encode($siteLd, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
     <script type="application/ld+json"><?= json_encode($bizLd, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
     <script type="application/ld+json"><?= json_encode($faqLd, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
 </head>
