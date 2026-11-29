@@ -423,13 +423,15 @@ if ($do === 'testmail') {
         json_out(['ok' => false, 'message' => 'Сначала укажите корректный адрес получателя заявок.'], 422);
     }
 
-    // При включённой SMTP проверяем только соединение.
+    // Сначала проверяем соединение, затем отправляем настоящее тестовое письмо.
     if (!empty($cfg['smtp_host'])) {
-        [$ok, $message] = mailer_test_connection();
-        json_out(['ok' => $ok, 'message' => $message], $ok ? 200 : 502);
+        [$connected, $message] = mailer_test_connection();
+        if (!$connected) {
+            json_out(['ok' => false, 'message' => 'SMTP: ' . $message], 502);
+        }
     }
 
-    if (getenv('BM_DISABLE_MAIL') === '1') {
+    if (empty($cfg['smtp_host']) && getenv('BM_DISABLE_MAIL') === '1') {
         json_out(['ok' => false, 'message' => 'Отправка почты отключена переменной BM_DISABLE_MAIL.'], 422);
     }
     $sent = mailer_send(
