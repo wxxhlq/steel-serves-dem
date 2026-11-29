@@ -38,7 +38,7 @@ function lead_response(bool $ok, string $message, int $code = 200, array $errors
     echo '<meta name="viewport" content="width=device-width, initial-scale=1">';
     echo '<meta name="robots" content="noindex">';
     echo '<title>' . $safeTitle . ' — РостНержСталь</title>';
-    echo '<link rel="icon" href="/favicon.svg" type="image/svg+xml">';
+    echo '<link rel="icon" href="/favicon.ico" sizes="any">';
     echo '<link rel="stylesheet" href="/assets/css/fonts.css">';
     echo '<link rel="stylesheet" href="/assets/css/site.css">';
     echo '</head><body><main class="notfound"><div class="container notfound__inner">';

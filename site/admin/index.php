@@ -29,7 +29,7 @@ if (!is_logged_in()) {
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noindex, nofollow">
         <title>Вход — РостНержСталь</title>
-        <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+        <link rel="icon" href="../favicon.ico" sizes="any">
         <link rel="stylesheet" href="../assets/css/fonts.css">
         <link rel="stylesheet" href="assets/admin.css?v=<?= $cssVer ?>">
     </head>
@@ -109,7 +109,7 @@ $leadRows = array_slice($leads, 0, 100);
     <meta name="mail-from" content="<?= e($mailFrom) ?>">
     <meta name="lead-to" content="<?= e($leadTo) ?>">
     <title>Управление сайтом — РостНержСталь</title>
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../favicon.ico" sizes="any">
     <link rel="stylesheet" href="../assets/css/fonts.css">
     <link rel="stylesheet" href="assets/admin.css?v=<?= $cssVer ?>">
 </head>

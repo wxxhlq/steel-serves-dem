@@ -120,6 +120,7 @@ $siteLd = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($site['title'] ?? $company) ?></title>
     <meta name="description" content="<?= e($site['description'] ?? '') ?>">
+    <meta name="application-name" content="<?= e($company) ?>">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="<?= e($domain) ?>/">
     <meta name="theme-color" content="#0a0c0d">
@@ -140,7 +141,6 @@ $siteLd = [
     <meta name="twitter:image" content="<?= e($ogImage) ?>">
 
     <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">

@@ -72,7 +72,7 @@ $cssVer = @filemtime(ROOT . '/admin/assets/admin.css') ?: 1;
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>Установка админки — РостНержСталь</title>
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../favicon.ico" sizes="any">
     <link rel="stylesheet" href="../assets/css/fonts.css">
     <link rel="stylesheet" href="assets/admin.css?v=<?= $cssVer ?>">
 </head>
